@@ -12,6 +12,8 @@ const toast = document.getElementById("toast");
 const safeBtn = document.getElementById("safeBtn");
 const contactBtn = document.getElementById("contactBtn");
 const fallCheckText = document.getElementById("fallCheckText");
+const docsEntryBtn = document.getElementById("docsEntryBtn");
+const docsBackBtn = document.getElementById("docsBackBtn");
 
 let toastTimer = null;
 let reviewVersion = 0;
@@ -107,16 +109,27 @@ contactBtn.addEventListener("click", () => {
   showToast("已联系同行人");
 });
 
-function switchScreen(target) {
+docsEntryBtn.addEventListener("click", () => {
+  switchScreen("docs", { keepTab: true });
+});
+
+docsBackBtn.addEventListener("click", () => {
+  switchScreen("equipment");
+});
+
+function switchScreen(target, options = {}) {
   screens.forEach((screen) => {
     screen.classList.toggle("active", screen.dataset.screen === target);
   });
 
-  tabs.forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.target === target);
-  });
+  if (!options.keepTab) {
+    tabs.forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.target === target);
+    });
+  }
 
   scrollArea.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderSuggestions(items) {

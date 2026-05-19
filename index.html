@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SnowFit 智能滑雪助手</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,6 +22,7 @@
                 <p class="eyebrow">SnowFit</p>
                 <h1>下午好，准备上雪了吗？</h1>
                 <p class="location">深圳室内雪场 · 今日开放</p>
+                <button class="docs-entry" id="docsEntryBtn" type="button">产品文档</button>
               </div>
               <div class="brand-chip">SN</div>
               <div class="slope-line slope-a"></div>
@@ -271,6 +272,81 @@
               <span>AI生成建议</span>
               <span>需用户自行判断</span>
             </div>
+          </section>
+
+          <section class="screen" id="screen-docs" data-screen="docs">
+            <div class="docs-header">
+              <button class="back-action" id="docsBackBtn" type="button">← 返回</button>
+              <p class="eyebrow">Product Delivery</p>
+              <h1>产品交付文档</h1>
+              <p>从需求拆解、范围判断、研发推进到测试验收，说明 SnowFit MVP 如何从场景落到可执行方案。</p>
+            </div>
+
+            <div class="doc-flow">
+              <span>需求</span>
+              <i></i>
+              <span>优先级</span>
+              <i></i>
+              <span>研发</span>
+              <i></i>
+              <span>测试</span>
+            </div>
+
+            <div class="doc-grid">
+              <article class="doc-card">
+                <div class="doc-card-head">
+                  <span class="doc-index">01</span>
+                  <h2>PRD 简版</h2>
+                </div>
+                <p>围绕装备状态、滑雪记录、安全提醒、AI复盘 4 个核心页面，定义 MVP 目标、用户流程、功能规则、异常状态、验收标准和埋点指标。</p>
+                <ul>
+                  <li>主流程：装备检查 → 开始滑行 → 结束滑行 → 生成复盘</li>
+                  <li>数据边界：模拟装备、运动和 AI 建议，不接入真实 API</li>
+                  <li>验收重点：移动端 App 感、状态正确、无横向溢出</li>
+                </ul>
+              </article>
+
+              <article class="doc-card">
+                <div class="doc-card-head">
+                  <span class="doc-index">02</span>
+                  <h2>功能优先级</h2>
+                </div>
+                <p>用 P0 / P1 / P2 区分必须完成、体验增强和后续扩展，确保 MVP 聚焦滑雪前中后的闭环，不被账号、真实硬件、历史记录等能力拖散。</p>
+                <ul>
+                  <li>P0：Tab、装备状态、开始/结束滑行、AI复盘</li>
+                  <li>P1：安全提醒、速度趋势、toast、移动端视觉质感</li>
+                  <li>P2：蓝牙数据、天气 API、账号体系、真实同行人通知</li>
+                </ul>
+              </article>
+
+              <article class="doc-card">
+                <div class="doc-card-head">
+                  <span class="doc-index">03</span>
+                  <h2>研发推进</h2>
+                </div>
+                <p>按产品交付节奏拆成需求确认、原型设计、技术评估、开发排期、联调、测试验收、上线准备和复盘，每个阶段明确产品动作和协作对象。</p>
+                <ul>
+                  <li>前期：确认 MVP 范围、模拟数据字段和交互规则</li>
+                  <li>开发：先搭 App 框架，再补四页内容和状态切换</li>
+                  <li>验收：按 P0 主流程优先回归，再处理体验问题</li>
+                </ul>
+              </article>
+
+              <article class="doc-card">
+                <div class="doc-card-head">
+                  <span class="doc-index">04</span>
+                  <h2>测试用例</h2>
+                </div>
+                <p>覆盖装备状态、滑雪记录、安全提醒、AI复盘和移动端适配，重点验证核心路径、按钮状态、toast 反馈、加载态和不同浏览器的显示稳定性。</p>
+                <ul>
+                  <li>功能测试：开始滑行、结束滑行、异常确认、生成复盘</li>
+                  <li>适配测试：iPhone Safari、安卓默认浏览器、微信内置浏览器</li>
+                  <li>质量检查：中文无乱码、无横向滚动、卡片不变形</li>
+                </ul>
+              </article>
+            </div>
+
+            <p class="docs-note">完整文档位于项目 docs 文件夹：PRD.md、priority.md、dev-plan.md、test-cases.md。</p>
           </section>
         </div>
 
