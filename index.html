@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnowFit 智能滑雪助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" aria-label="SnowFit 智能滑雪助手 App 原型">
+    <section class="phone" aria-label="手机画板">
+      <div class="app">
+        <header class="app-status" aria-label="状态栏">
+          <span>14:28</span>
+          <span class="status-icons">5G · 82%</span>
+        </header>
+
+        <div class="scroll-area">
+          <section class="screen active" id="screen-equipment" data-screen="equipment">
+            <div class="hero">
+              <div>
+                <p class="eyebrow">SnowFit</p>
+                <h1>下午好，准备上雪了吗？</h1>
+                <p class="location">深圳室内雪场 · 今日开放</p>
+              </div>
+              <div class="brand-chip">SN</div>
+              <div class="slope-line slope-a"></div>
+              <div class="slope-line slope-b"></div>
+            </div>
+
+            <section class="weather-strip" aria-label="雪场天气">
+              <div>
+                <span>雪场温度</span>
+                <strong>-6℃</strong>
+              </div>
+              <div>
+                <span>风速</span>
+                <strong>8km/h</strong>
+              </div>
+              <div>
+                <span>能见度</span>
+                <strong>良好</strong>
+              </div>
+            </section>
+
+            <section class="section-head">
+              <h2>装备状态</h2>
+              <span class="sync-tag"><i></i> 4/4 在线</span>
+            </section>
+
+            <div class="gear-list">
+              <article class="gear-item">
+                <div class="gear-icon boots"></div>
+                <div class="gear-copy">
+                  <div class="item-title-row">
+                    <h3>智能雪鞋</h3>
+                    <span class="tag ok">已连接</span>
+                  </div>
+                  <p>电量 82% · 加热档位：中</p>
+                  <div class="battery"><span style="width: 82%"></span></div>
+                </div>
+              </article>
+
+              <article class="gear-item">
+                <div class="gear-icon goggle"></div>
+                <div class="gear-copy">
+                  <div class="item-title-row">
+                    <h3>防雾雪镜</h3>
+                    <span class="tag ok">已连接</span>
+                  </div>
+                  <p>防雾状态：正常 · 镜片温控稳定</p>
+                </div>
+              </article>
+
+              <article class="gear-item attention">
+                <div class="gear-icon guard"></div>
+                <div class="gear-copy">
+                  <div class="item-title-row">
+                    <h3>护具提醒</h3>
+                    <span class="tag warn">待检查</span>
+                  </div>
+                  <p>建议检查护膝固定，进入雪道前完成确认</p>
+                </div>
+              </article>
+
+              <article class="gear-item">
+                <div class="gear-icon board"></div>
+                <div class="gear-copy">
+                  <div class="item-title-row">
+                    <h3>滑雪板</h3>
+                    <span class="tag ok">已绑定</span>
+                  </div>
+                  <p>今日可用 · 刃口状态正常</p>
+                </div>
+              </article>
+            </div>
+
+            <button class="primary-action" id="startRideBtn" type="button">
+              <span>开始滑行</span>
+              <b>→</b>
+            </button>
+
+            <p class="tip">低温环境下建议提前检查电量与加热状态。</p>
+          </section>
+
+          <section class="screen" id="screen-records" data-screen="records">
+            <div class="top-card record-hero">
+              <div>
+                <p class="eyebrow">今日滑行概览</p>
+                <h1>8.6km</h1>
+                <p>深圳室内雪场 · 12 趟</p>
+              </div>
+              <span class="record-state running" id="recordState">进行中</span>
+            </div>
+
+            <div class="metric-grid">
+              <article class="metric">
+                <span>滑行时长</span>
+                <strong>46</strong>
+                <em>分钟</em>
+              </article>
+              <article class="metric">
+                <span>总里程</span>
+                <strong>8.6</strong>
+                <em>km</em>
+              </article>
+              <article class="metric accent">
+                <span>最高速度</span>
+                <strong>42</strong>
+                <em>km/h</em>
+              </article>
+              <article class="metric">
+                <span>滑行趟数</span>
+                <strong>12</strong>
+                <em>趟</em>
+              </article>
+              <article class="metric risk">
+                <span>异常提醒</span>
+                <strong>1</strong>
+                <em>次</em>
+              </article>
+              <article class="metric">
+                <span>平均休息间隔</span>
+                <strong>8</strong>
+                <em>分钟</em>
+              </article>
+            </div>
+
+            <section class="trend-card">
+              <div class="section-head compact">
+                <h2>速度变化</h2>
+                <span>最近 12 趟</span>
+              </div>
+              <div class="speed-chart" aria-label="速度变化趋势图">
+                <i style="height: 34%"></i>
+                <i style="height: 48%"></i>
+                <i style="height: 42%"></i>
+                <i style="height: 62%"></i>
+                <i style="height: 56%"></i>
+                <i style="height: 74%"></i>
+                <i style="height: 68%"></i>
+                <i style="height: 82%"></i>
+                <i class="alert" style="height: 38%"></i>
+                <i style="height: 64%"></i>
+                <i style="height: 70%"></i>
+                <i style="height: 58%"></i>
+              </div>
+              <div class="chart-labels">
+                <span>低速热身</span>
+                <span>速度峰值 42km/h</span>
+              </div>
+            </section>
+
+            <section class="ride-status">
+              <div>
+                <span>本次记录状态</span>
+                <strong id="rideStatusText">本次滑行记录中</strong>
+              </div>
+              <button class="secondary-action" id="endRideBtn" type="button">结束滑行</button>
+            </section>
+          </section>
+
+          <section class="screen" id="screen-safety" data-screen="safety">
+            <div class="top-card safety-hero">
+              <div>
+                <p class="eyebrow">安全状态总览</p>
+                <h1>当前风险等级：中</h1>
+                <p>系统基于装备、电量、滑行时长与异常停留进行辅助提醒</p>
+              </div>
+              <div class="risk-dial" aria-label="风险等级中">
+                <span></span>
+              </div>
+            </div>
+
+            <div class="alert-list">
+              <article>
+                <b></b>
+                <p>雪鞋电量低于 30% 时提醒</p>
+              </article>
+              <article>
+                <b></b>
+                <p>连续滑行超过 45 分钟建议休息</p>
+              </article>
+              <article class="hot">
+                <b></b>
+                <p>检测到摔倒/异常停留时弹出确认</p>
+              </article>
+              <article>
+                <b></b>
+                <p>新手建议选择蓝道练习</p>
+              </article>
+              <article>
+                <b></b>
+                <p>低温环境建议开启中档加热</p>
+              </article>
+            </div>
+
+            <section class="fall-check">
+              <div class="pulse"></div>
+              <h2>检测到异常停留，是否需要帮助？</h2>
+              <p id="fallCheckText">已停留 42 秒，建议确认当前状态。</p>
+              <div class="action-row">
+                <button class="ghost-action" id="safeBtn" type="button">我没事</button>
+                <button class="danger-action" id="contactBtn" type="button">联系同行人</button>
+              </div>
+            </section>
+
+            <p class="disclaimer">提醒信息仅用于辅助判断，不能替代用户自身安全判断。</p>
+          </section>
+
+          <section class="screen" id="screen-ai" data-screen="ai">
+            <div class="ai-header">
+              <p class="eyebrow">AI Coach</p>
+              <h1>AI滑雪复盘</h1>
+              <p>根据本次运动记录与装备状态生成复盘建议</p>
+            </div>
+
+            <section class="summary-card">
+              <span>输入数据摘要</span>
+              <p>今日滑行 46 分钟，12 趟，最高速度 42km/h，异常提醒 1 次，雪鞋电量剩余 82%。</p>
+            </section>
+
+            <div class="ai-suggestions" id="aiSuggestions">
+              <article>
+                <span>体能建议</span>
+                <p>后半段滑行间隔变短，建议增加休息。</p>
+              </article>
+              <article>
+                <span>装备建议</span>
+                <p>当前加热档位适中，低温时可提前预热。</p>
+              </article>
+              <article>
+                <span>安全建议</span>
+                <p>异常停留出现 1 次，下次可开启同行人提醒。</p>
+              </article>
+              <article>
+                <span>训练建议</span>
+                <p>速度波动较大，可优先练习转弯稳定性。</p>
+              </article>
+            </div>
+
+            <div class="ai-actions">
+              <button class="primary-action" id="generateReviewBtn" type="button">
+                <span>生成复盘</span>
+                <b>AI</b>
+              </button>
+              <button class="secondary-action full" id="saveRecordBtn" type="button">保存记录</button>
+            </div>
+
+            <div class="labels">
+              <span>AI生成建议</span>
+              <span>需用户自行判断</span>
+            </div>
+          </section>
+        </div>
+
+        <nav class="tabbar" aria-label="底部导航">
+          <button class="tab active" type="button" data-target="equipment">
+            <span class="tab-icon gear"></span>
+            <b>装备</b>
+          </button>
+          <button class="tab" type="button" data-target="records">
+            <span class="tab-icon record"></span>
+            <b>记录</b>
+          </button>
+          <button class="tab" type="button" data-target="safety">
+            <span class="tab-icon safety"></span>
+            <b>安全</b>
+          </button>
+          <button class="tab" type="button" data-target="ai">
+            <span class="tab-icon ai"></span>
+            <b>AI复盘</b>
+          </button>
+        </nav>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
